@@ -2,9 +2,8 @@ import { useEffect, useLayoutEffect } from "react";
 import { Loader } from "./components/Loader";
 import { Header } from "./components/Header";
 import { Cursor } from "./components/Cursor";
-import { Hero } from "./components/Hero";
-import { SmileSequence } from "./components/SmileSequence";
-import { Lentes } from "./components/Lentes";
+import { Film } from "./components/Film";
+import { Tecnicas } from "./components/Tecnicas";
 import { Resultados } from "./components/Resultados";
 import { Doutores } from "./components/Doutores";
 import { Depoimentos } from "./components/Depoimentos";
@@ -59,9 +58,8 @@ export default function App() {
       <Cursor />
       <Header />
       <main id="conteudo">
-        <Hero />
-        <SmileSequence />
-        <Lentes />
+        <Film />
+        <Tecnicas />
         <Resultados />
         <Doutores />
         <Depoimentos />
