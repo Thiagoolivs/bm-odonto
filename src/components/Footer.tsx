@@ -5,7 +5,7 @@ import { Mark } from "./Mark";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-ink px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-24 text-bone md:px-10 md:pt-36">
+    <footer className="relative overflow-hidden bg-[#0b0a0a] px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-24 text-bone md:px-10 md:pt-36">
       <div className="mx-auto max-w-[1440px]">
         <p className="t-eyebrow text-bone/50">{SIGNATURE}</p>
         <a
@@ -55,8 +55,8 @@ export function Footer() {
         <div className="mt-16 flex flex-col gap-2 text-[0.78rem] leading-relaxed text-bone/55 md:flex-row md:justify-between">
           <p>© {new Date().getFullYear()} BM Odontologia · Lentes em resina em São Paulo</p>
           <p className="max-w-[44rem] md:text-right">
-            Imagens de abertura de banco de imagens, de uso ilustrativo. Casos clínicos publicados com autorização dos pacientes. Simulações
-            ilustrativas: a indicação de cada tratamento é feita na avaliação.
+            Renderizações 3D ilustrativas. Casos clínicos publicados com autorização dos pacientes. Simulações ilustrativas: a indicação de
+            cada tratamento é feita na avaliação.
           </p>
         </div>
       </div>

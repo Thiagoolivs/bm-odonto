@@ -22,15 +22,16 @@ Se a extensão vier diferente (jpg/png), ajuste os caminhos no código conforme 
 
 React + Vite + TypeScript + Tailwind + React Three Fiber + @react-three/drei + GSAP (ScrollTrigger) + Lenis (scroll suave). Página única, mobile-first: valide em 390x844 retrato antes de tudo.
 
-## Identidade (versão 2, aprovada pelo dono do projeto em 26/11/2026)
+## Identidade (versão 3, aprovada pelo dono do projeto em 29/11/2026)
 
-A primeira versão (marrom/dourado/creme + Cormorant) foi considerada "cafona" e descartada. Direção atual: editorial, premium, no espírito de apple.com/airpods-pro, landonorris.com e activetheory.net.
+Histórico: v1 (marrom/dourado + Cormorant) foi considerada "cafona"; v2 (porcelana clara + vídeo de banco com modelo) foi rejeitada ("não gostei do vídeo", "o 3D parecia um jogo"). Direção atual: **fotografia de produto de joalheria** — referências enviadas: lente de resina em macro sobre fundo preto, luz quente atravessando a borda, reflexos molhados.
 
-- Paleta: porcelana e grafite. `#ecebe8` (papel), `#e3e1dd`, `#d6d4cf` (estúdio), `#0e0e0f` (tinta), cinzas quentes para texto secundário. Sem dourado, sem azul clínico.
-- Tipografia: Switzer (Fontshare, variável, auto-hospedada em `public/fonts`), títulos 500 com tracking bem apertado. Sem serifas decorativas, sem itálicos dourados, sem rótulos com tracinho, sem brilhinhos.
-- Logo: monograma BM real da clínica em versão monocromática (`public/assets/mark-light.webp` / `mark-dark.webp`).
-- Imagens: abertura e sequência com vídeo de banco (Pexels 5496767, licença gratuita, marcado como ilustrativo). Casos clínicos SOMENTE com as fotos/vídeos reais da clínica.
-- Movimento: um relógio só (ticker do GSAP move Lenis, WebGL, sequência e 3D). Revelações por máscara de linha, nada de efeitos empilhados.
+- Paleta: preto quase puro `#070606` / `#0b0a0a`, texto `#f6f5f2` com cinzas por opacidade. A cor quente vem só da luz nas imagens. Sem dourado em UI, sem azul clínico.
+- Tipografia: Switzer (Fontshare, auto-hospedada), títulos 500 com tracking apertado.
+- Logo: monograma BM real em versão monocromática (`public/assets/mark-*.webp`).
+- 3D: **não é brinquedo** — sem arrastar, sem botões sobre a cena. A lente reage só à rolagem (filme em capítulos) e a um parallax leve do mouse. O simulador de cor/formato fica embutido no capítulo "Planejamento".
+- Sem vídeo de banco. Abertura pode ser trocada por vídeo real gravado na clínica (`HERO_FOOTAGE` em `src/content.ts`, roteiro em `docs/roteiro-gravacao.md`).
+- Movimento: um relógio só (ticker do GSAP move Lenis e a cena 3D).
 
 ## Hero 3D (a estrela do vídeo)
 

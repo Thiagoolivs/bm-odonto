@@ -1,5 +1,6 @@
 import * as THREE from "three";
-import type { ShapeKey } from "./state";
+import type { ShapeKey } from "./filmState";
+export type { ShapeKey };
 
 /*
  * Incisivo central superior modelado proceduralmente.
@@ -350,7 +351,7 @@ function crownPoint(c: number, u: number, sp: ShapeParams, out: Float32Array, o:
  * Lente para close macro: casca da face vestibular com margem cervical em arco
  * (como uma lente real), UV para texturas e espessura relativa para a translucidez.
  */
-export function createMacroVeneerGeometry(shape: ShapeKey = "oval") {
+function macroVeneerData(shape: ShapeKey) {
   const sp = SHAPE_PARAMS[shape];
   const pos = new Float32Array(VR * VC * 2 * 3);
   const uv = new Float32Array(VR * VC * 2 * 2);
@@ -400,13 +401,23 @@ export function createMacroVeneerGeometry(shape: ShapeKey = "oval") {
       }
     }
   }
-  const nrm = normalsFor(pos, V_INDEX);
+  return { pos, nrm: normalsFor(pos, V_INDEX), uv, thick };
+}
+
+/** lente macro com os três formatos como morph targets (oval é a base) */
+export function createMacroVeneerGeometry() {
+  const base = macroVeneerData("oval");
+  const morphs = (["quadrado", "triangular"] as ShapeKey[]).map(macroVeneerData);
   const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  g.setAttribute("normal", new THREE.BufferAttribute(nrm, 3));
-  g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
-  g.setAttribute("aThick", new THREE.BufferAttribute(thick, 1));
+  g.setAttribute("position", new THREE.BufferAttribute(base.pos, 3));
+  g.setAttribute("normal", new THREE.BufferAttribute(base.nrm, 3));
+  g.setAttribute("uv", new THREE.BufferAttribute(base.uv, 2));
+  g.setAttribute("aThick", new THREE.BufferAttribute(base.thick, 1));
   g.setIndex(V_INDEX);
+  g.morphAttributes.position = morphs.map((m) => new THREE.BufferAttribute(m.pos, 3));
+  g.morphAttributes.normal = morphs.map((m) => new THREE.BufferAttribute(m.nrm, 3));
+  g.morphTargetsRelative = false;
   g.computeBoundingSphere();
+  g.boundingSphere!.radius *= 1.4;
   return g;
 }

@@ -39,7 +39,7 @@ export function WhatsAppFab() {
       aria-label="Falar com a BM Odontologia pelo WhatsApp"
       tabIndex={visible ? 0 : -1}
       data-cursor="WhatsApp"
-      className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 grid h-[52px] w-[52px] place-items-center rounded-full bg-ink text-bone shadow-[0_8px_30px_-6px_rgba(0,0,0,0.45)] transition-all duration-700 ease-[var(--ease-out-expo)] md:bottom-8 md:right-8 md:h-14 md:w-14 ${
+      className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 grid h-[52px] w-[52px] place-items-center rounded-full bg-bone text-ink shadow-[0_8px_30px_-6px_rgba(0,0,0,0.45)] transition-all duration-700 ease-[var(--ease-out-expo)] md:bottom-8 md:right-8 md:h-14 md:w-14 ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >

@@ -4,10 +4,10 @@ import { ArrowUpRight, Star } from "./Icons";
 export function Depoimentos() {
   const row = [...DEPOIMENTOS, ...DEPOIMENTOS];
   return (
-    <section id="depoimentos" className="relative overflow-hidden bg-ink py-24 text-bone md:py-36" aria-label="Depoimentos">
+    <section id="depoimentos" className="relative overflow-hidden bg-[#070606] py-24 text-bone md:py-36" aria-label="Depoimentos">
       <div className="mx-auto grid max-w-[1440px] gap-y-8 px-5 md:px-10 lg:grid-cols-12 lg:gap-x-16">
         <p className="t-eyebrow text-bone/50 lg:col-span-3" data-reveal>
-          (04) Depoimentos
+          Depoimentos
         </p>
         <div className="lg:col-span-9">
           <h2 className="sr-only">Avaliações no Google</h2>

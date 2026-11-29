@@ -31,7 +31,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
-    background: var(--color-paper);
+    background: #070606;
   }
   html.lenis,
   html.lenis body {
@@ -45,8 +45,8 @@
   }
   body {
     margin: 0;
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: #070606;
+    color: var(--color-bone);
     font-family: var(--font-sans);
     font-weight: 400;
     font-feature-settings: "ss01", "cv11";
@@ -57,8 +57,8 @@
     overflow-x: clip;
   }
   ::selection {
-    background: var(--color-ink);
-    color: var(--color-bone);
+    background: var(--color-bone);
+    color: var(--color-ink);
   }
   :focus-visible {
     outline: 1.5px solid currentColor;

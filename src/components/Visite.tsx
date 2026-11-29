@@ -7,18 +7,18 @@ export function Visite() {
   const uid = useId();
 
   return (
-    <section id="localizacao" className="relative bg-paper px-5 py-24 md:px-10 md:py-36" aria-label="Localização">
+    <section id="localizacao" className="relative bg-[#070606] px-5 py-24 text-bone md:px-10 md:py-36" aria-label="Localização">
       <div className="mx-auto max-w-[1440px]">
         <div className="grid gap-y-8 lg:grid-cols-12 lg:gap-x-16">
-          <p className="t-eyebrow text-mute lg:col-span-3" data-reveal>
-            (05) Localização
+          <p className="t-eyebrow text-bone/50 lg:col-span-3" data-reveal>
+            Localização
           </p>
           <h2 className="t-title text-[clamp(2.6rem,9.5vw,7.4rem)] lg:col-span-9" data-lines>
             <span className="line-mask">
               <span data-line>Visite a clínica.</span>
             </span>
             <span className="line-mask">
-              <span data-line className="text-mute-2">Perto da Paulista.</span>
+              <span data-line className="text-bone/45">Perto da Paulista.</span>
             </span>
           </h2>
         </div>
@@ -28,18 +28,18 @@ export function Visite() {
             <div>
               <p className="text-[1.5rem] leading-snug tracking-[-0.025em]">
                 {LOCAL.address}
-                <span className="block text-mute">{LOCAL.city}</span>
+                <span className="block text-bone/50">{LOCAL.city}</span>
               </p>
-              <ul className="mt-8 border-t border-ink/10">
+              <ul className="mt-8 border-t border-bone/12">
                 {LOCAL.notes.map((n) => (
-                  <li key={n} className="border-b border-ink/10 py-3.5 text-[0.98rem] text-ink/70">
+                  <li key={n} className="border-b border-bone/12 py-3.5 text-[0.98rem] text-bone/70">
                     {n}
                   </li>
                 ))}
               </ul>
             </div>
             <div className="flex flex-wrap gap-3">
-              <a href={whatsappLink()} target="_blank" rel="noopener" className="btn btn-dark" data-cursor="WhatsApp">
+              <a href={whatsappLink()} target="_blank" rel="noopener" className="btn btn-light" data-cursor="WhatsApp">
                 Agendar pelo WhatsApp
                 <span className="btn-arrow">
                   <ArrowRight size={14} strokeWidth={1.8} />
@@ -50,28 +50,28 @@ export function Visite() {
               </a>
             </div>
           </div>
-          <div className="overflow-hidden rounded-[22px] bg-paper-2 lg:col-span-5 md:rounded-[28px]" data-reveal>
+          <div className="overflow-hidden rounded-[22px] bg-ink-2 lg:col-span-5 md:rounded-[28px]" data-reveal>
             <iframe
               title="Mapa: BM Odontologia, Av. Brigadeiro Luís Antônio, 2050"
               src={LINKS.mapsEmbed}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="block aspect-[4/5] w-full md:aspect-[4/3] lg:aspect-[4/5]"
-              style={{ filter: "grayscale(1) contrast(1.05) brightness(1.04)", border: 0 }}
+              style={{ filter: "grayscale(1) invert(0.9) contrast(0.92) brightness(0.95)", border: 0 }}
             />
           </div>
         </div>
 
         {/* perguntas frequentes */}
         <div className="mt-28 grid gap-y-8 md:mt-40 lg:grid-cols-12 lg:gap-x-16">
-          <p className="t-eyebrow text-mute lg:col-span-3" data-reveal>
+          <p className="t-eyebrow text-bone/50 lg:col-span-3" data-reveal>
             Perguntas frequentes
           </p>
-          <div className="border-t border-ink/12 lg:col-span-9">
+          <div className="border-t border-bone/12 lg:col-span-9">
             {FAQ.map((f, i) => {
               const isOpen = open === i;
               return (
-                <div key={f.q} className="border-b border-ink/12">
+                <div key={f.q} className="border-b border-bone/12">
                   <h3>
                     <button
                       type="button"
@@ -82,7 +82,7 @@ export function Visite() {
                       className="flex w-full items-center justify-between gap-6 py-6 text-left md:py-8"
                     >
                       <span className="t-title text-[clamp(1.35rem,3.2vw,2.3rem)]">{f.q}</span>
-                      <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border border-ink/20 transition-transform duration-700 ease-[var(--ease-out-expo)] ${isOpen ? "rotate-45" : ""}`}>
+                      <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border border-bone/20 transition-transform duration-700 ease-[var(--ease-out-expo)] ${isOpen ? "rotate-45" : ""}`}>
                         <Plus size={16} strokeWidth={1.6} />
                       </span>
                     </button>
@@ -95,7 +95,7 @@ export function Visite() {
                     style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
                   >
                     <div className="overflow-hidden">
-                      <p className="max-w-2xl pb-8 text-[1.05rem] leading-relaxed text-ink/65">{f.a}</p>
+                      <p className="max-w-2xl pb-8 text-[1.05rem] leading-relaxed text-bone/65">{f.a}</p>
                     </div>
                   </div>
                 </div>

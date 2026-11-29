@@ -21,6 +21,37 @@ export const LINKS = {
 
 export const SIGNATURE = "Naturalidade e sofisticação em forma de sorriso.";
 
+/**
+ * Vídeo real da abertura (gravado na clínica, ver docs/roteiro-gravacao.md).
+ * Enquanto for null, a abertura usa a lente em 3D. Ex.: { src: "/media/abertura.mp4", poster: "/media/abertura.webp" }
+ */
+export const HERO_FOOTAGE: { src: string; poster: string } | null = null;
+
+/** capítulos do filme (rolagem) */
+export const CHAPTERS = [
+  {
+    n: "01",
+    name: "Avaliação",
+    title: ["Tudo começa", "pelo seu sorriso."],
+    text: "Analisamos sorriso, gengiva e mordida para entender se a lente em resina é indicada para você.",
+    at: [0.13, 0.35],
+  },
+  {
+    n: "02",
+    name: "Planejamento individual",
+    title: ["Cor e formato", "desenhados para você."],
+    text: "Toque para ver a lente mudar de tom e de forma.",
+    at: [0.39, 0.61],
+  },
+  {
+    n: "03",
+    name: "Aplicação",
+    title: ["Camada por camada,", "com conforto."],
+    text: "Resina aplicada de forma minimamente invasiva, em uma única sessão nos casos indicados.",
+    at: [0.67, 0.92],
+  },
+] as const;
+
 export const NAV = [
   { label: "Lentes", href: "#lentes" },
   { label: "Resultados", href: "#resultados" },

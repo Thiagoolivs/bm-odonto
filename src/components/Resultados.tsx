@@ -111,10 +111,10 @@ export function Resultados() {
   }, []);
 
   return (
-    <section id="resultados" className="relative bg-ink py-24 text-bone md:py-36" aria-label="Resultados">
+    <section id="resultados" className="relative bg-[#0b0a0a] py-24 text-bone md:py-36" aria-label="Resultados">
       <div className="mx-auto grid max-w-[1440px] gap-y-8 px-5 md:px-10 lg:grid-cols-12 lg:gap-x-16">
         <p className="t-eyebrow text-bone/50 lg:col-span-3" data-reveal>
-          (02) Resultados
+          Resultados
         </p>
         <h2 className="t-title text-[clamp(2.6rem,9.5vw,7.4rem)] lg:col-span-9" data-lines>
           <span className="line-mask">
@@ -141,7 +141,12 @@ export function Resultados() {
         {ITEMS.map((it, i) => (
           <figure
             key={i}
-            className={`relative h-[58svh] max-h-[640px] min-h-[360px] shrink-0 snap-start overflow-hidden rounded-[18px] bg-ink-2 md:h-[66vh] md:rounded-[22px] ${
+            onPointerMove={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              e.currentTarget.style.setProperty("--lx", `${((e.clientX - r.left) / r.width) * 100}%`);
+              e.currentTarget.style.setProperty("--ly", `${((e.clientY - r.top) / r.height) * 100}%`);
+            }}
+            className={`group/fig relative h-[58svh] max-h-[640px] min-h-[360px] shrink-0 snap-start overflow-hidden rounded-[18px] bg-ink-2 md:h-[66vh] md:rounded-[22px] ${
               it.kind === "video" ? "aspect-[9/16]" : "aspect-[4/5]"
             }`}
             style={{ transform: "skewX(var(--skew, 0deg))", transition: "transform 0.2s linear" }}
@@ -151,6 +156,12 @@ export function Resultados() {
             ) : (
               <Video src={it.src} poster={it.poster} />
             )}
+            {/* luz de estúdio que acompanha o cursor */}
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 opacity-0 mix-blend-soft-light transition-opacity duration-700 group-hover/fig:opacity-100"
+              style={{ background: "radial-gradient(circle at var(--lx, 50%) var(--ly, 40%), rgba(255,236,214,0.55), transparent 42%)" }}
+            />
           </figure>
         ))}
         <div className="w-1 shrink-0" aria-hidden />
